@@ -752,9 +752,20 @@
 <p>In standalone mode, <code class="docutils literal notranslate"><span class="pre">groonga</span></code> executable file runs one or more
 Groonga <a class="reference internal" href="../command.html"><span class="doc">コマンド</span></a> against a local Groonga database.</p>
 <p>Here is the syntax to run shell that executes Groonga command against
-temporary database:</p>
+in-memory database:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">groonga</span> <span class="p">[</span><span class="n">options</span><span class="p">]</span>
+<span class="n">groonga</span> <span class="p">[</span><span class="n">options</span><span class="p">]</span> <span class="p">:</span><span class="n">memory</span><span class="p">:</span>
 </pre></div>
+</div>
+<p>The in-memory database keeps all data in memory. You can create
+named tables and columns in it by <code class="docutils literal notranslate"><span class="pre">table_create</span></code> and
+<code class="docutils literal notranslate"><span class="pre">column_create</span></code>. Its files aren't written to the local file
+system. All data are lost when <code class="docutils literal notranslate"><span class="pre">groonga</span></code> exits. You can't use WAL
+with the in-memory database.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">バージョン 16.1.9 で変更: </span>No database path and <code class="docutils literal notranslate"><span class="pre">:memory:</span></code> use the in-memory database. A
+temporary database was used for no database path. You couldn't
+create named tables and columns in it.</p>
 </div>
 <p>Here is the syntax to create a new database and run shell that
 executes Groonga command against the new database:</p>
@@ -785,8 +796,9 @@ usage.</p>
 <p>In server mode, <code class="docutils literal notranslate"><span class="pre">groonga</span></code> executable file runs in the foreground. If
 you want to run Groonga server in the background, see
 <a class="reference internal" href="#groonga-executable-file-daemon-mode"><span class="std std-ref">デーモンモード</span></a>.</p>
-<p>Here is the syntax to run Groonga server with temporary database:</p>
+<p>Here is the syntax to run Groonga server with in-memory database:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">groonga</span> <span class="p">[</span><span class="n">options</span><span class="p">]</span> <span class="o">--</span><span class="n">protocol</span> <span class="n">http</span> <span class="o">-</span><span class="n">s</span>
+<span class="n">groonga</span> <span class="p">[</span><span class="n">options</span><span class="p">]</span> <span class="o">--</span><span class="n">protocol</span> <span class="n">http</span> <span class="o">-</span><span class="n">s</span> <span class="p">:</span><span class="n">memory</span><span class="p">:</span>
 </pre></div>
 </div>
 <p>Here is the syntax to create a new database and run Groonga server
@@ -804,8 +816,9 @@ with the new database:</p>
 <p>In daemon mode, <code class="docutils literal notranslate"><span class="pre">groonga</span></code> executable file runs as a daemon. Daemon
 is similar to server but it runs in the background. See
 <a class="reference internal" href="#groonga-executable-file-server-mode"><span class="std std-ref">サーバーモード</span></a> about server.</p>
-<p>Here is the syntax to run Groonga daemon with temporary database:</p>
+<p>Here is the syntax to run Groonga daemon with in-memory database:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">groonga</span> <span class="p">[</span><span class="n">options</span><span class="p">]</span> <span class="o">--</span><span class="n">protocol</span> <span class="n">http</span> <span class="o">-</span><span class="n">d</span>
+<span class="n">groonga</span> <span class="p">[</span><span class="n">options</span><span class="p">]</span> <span class="o">--</span><span class="n">protocol</span> <span class="n">http</span> <span class="o">-</span><span class="n">d</span> <span class="p">:</span><span class="n">memory</span><span class="p">:</span>
 </pre></div>
 </div>
 <p>Here is the syntax to create a new database and run Groonga daemon
